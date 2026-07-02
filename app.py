@@ -19,7 +19,7 @@ def load_assets():
 
 try:
     ai_model, df, code_embeddings = load_assets()
-    user_input = st.text_area("Paste Patient Case Scenario / EHR Note Here:", height=150, 
+    user_input = st.text_area("Paste Patient Case Scenario / EHR Note Here:", height=150,
                              placeholder="e.g., Patient shows severe memory loss, confusion, and disorientation...")
 
     if st.button("Generate Complete ICD-10 Diagnoses"):
@@ -28,7 +28,7 @@ try:
                 input_vector = ai_model.encode([user_input])
                 scores = cosine_similarity(input_vector, code_embeddings)[0]
                 top_indices = np.argsort(scores)[::-1][:5]
-                
+
                 st.subheader("Top Matching Classifications:")
                 for rank, idx in enumerate(top_indices, 1):
                     confidence = scores[idx] * 100
